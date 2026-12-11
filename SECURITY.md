@@ -6,7 +6,7 @@ The state database is stored under the installed Service/Data folder. MSI applie
 
 ## Recovery
 
-Use Settings → App PIN and recovery → emergency recovery key and enter a new PIN. Recovery clears a pending schedule, ends an active session and rotates the recovery key. If the key is lost, an administrator can stop FocusLockService through Services and remove the MSI in Installed apps. In a corrupted-state incident stop the service, close the desktop, back up the protected Data folder if required, and uninstall and reinstall to reset enrollment. A missing database starts with an empty policy on restart. A corrupt database prevents service startup. Dynamic WFP filters are released when the service process exits. A disconnected browser host asks its extension to clear its session rules.
+In Settings, open App PIN and recovery, enter the emergency recovery key and a new PIN. Recovery clears a pending schedule, ends an active session and rotates the recovery key. If the key is lost, an administrator can stop FocusLockService through Services and remove the MSI in Installed apps. In a corrupted-state incident stop the service, close the desktop, back up the protected Data folder if required, and uninstall and reinstall to reset enrollment. A missing database starts with an empty policy on restart. A corrupt database prevents service startup. Dynamic WFP filters are released when the service process exits. A disconnected browser host asks its extension to clear its session rules.
 
 Use a private vulnerability report with reproduction steps and affected version when publishing the project. Exclude credentials, exported lists, database files and recovery keys.
 
