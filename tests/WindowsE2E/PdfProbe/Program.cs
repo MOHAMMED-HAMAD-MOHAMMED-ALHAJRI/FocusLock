@@ -1,0 +1,12 @@
+using System;
+using Windows.Data.Pdf;
+using Windows.Storage;
+using Windows.Storage.Streams;
+var file=await StorageFile.GetFileFromPathAsync(args[0]);
+var document=await PdfDocument.LoadFromFileAsync(file);
+if(document.PageCount!=1) throw new InvalidOperationException("Expected one lecture page.");
+using var page=document.GetPage(0);
+using var stream=new InMemoryRandomAccessStream();
+await page.RenderToStreamAsync(stream);
+if(stream.Size==0) throw new InvalidOperationException("PDF page was empty.");
+Console.WriteLine("PASS Windows PDF engine opened and rendered the Word lecture");

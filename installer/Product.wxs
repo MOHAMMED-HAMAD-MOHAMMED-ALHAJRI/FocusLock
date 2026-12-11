@@ -1,0 +1,48 @@
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+<Product Id="D956F487-D022-423D-A46C-EF8DF655D061" Name="FocusLock" Language="1033" Version="1.0.11" Manufacturer="FocusLock" UpgradeCode="AC37C9F6-9678-428C-A1C4-0C02205296DE">
+<Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x64"/>
+<Icon Id="FocusLock.ico" SourceFile="src/FocusLock.Desktop/Assets/FocusLock.ico"/>
+<Property Id="ARPPRODUCTICON" Value="FocusLock.ico"/>
+<MediaTemplate EmbedCab="yes" CompressionLevel="medium"/>
+<Property Id="OSBUILD"><RegistrySearch Id="BuildNumber" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" Type="raw" Win64="yes"/></Property>
+<Condition Message="Windows 11 x64 is required.">Installed OR (VersionNT64 AND OSBUILD &gt;= "22000")</Condition>
+<WixVariable Id="WixUILicenseRtf" Value="installer/consent.rtf"/>
+<UIRef Id="WixUI_Minimal"/>
+<Directory Id="TARGETDIR" Name="SourceDir"><Directory Id="ProgramFiles64Folder"><Directory Id="INSTALL" Name="FocusLock Ultimate">
+<Directory Id="NOTICES" Name="licenses"/><Directory Id="DESKTOP" Name="Desktop"/><Directory Id="SERVICE" Name="Service"><Directory Id="DATA" Name="Data"/></Directory>
+<Directory Id="EXT" Name="browser-extension"><Directory Id="CHROME" Name="chrome"/><Directory Id="EDGE" Name="edge"/></Directory>
+</Directory></Directory><Directory Id="ProgramMenuFolder"/></Directory>
+<DirectoryRef Id="SERVICE"><Component Id="ServiceComponent" Guid="*" Win64="yes">
+<File Id="ServiceExe" Source="artifacts/payload/Service/FocusLock.Service.exe" KeyPath="yes"/>
+<ServiceInstall Id="RegisterService" Name="FocusLockService" DisplayName="FocusLock" Description="Applies the owner's local focus session." Type="ownProcess" Start="auto" Account="LocalSystem" ErrorControl="normal" Vital="yes">
+<util:ServiceConfig FirstFailureActionType="restart" SecondFailureActionType="restart" ThirdFailureActionType="none" RestartServiceDelayInSeconds="5" ResetPeriodInDays="1"/>
+</ServiceInstall><ServiceControl Id="ServiceLifetime" Name="FocusLockService" Start="install" Stop="both" Remove="uninstall" Wait="yes"/>
+</Component><Component Id="HostComponent" Guid="*" Win64="yes"><File Id="NativeManifest" Source="installer/org.focuslock.ultimate.json" KeyPath="yes"/></Component></DirectoryRef>
+<DirectoryRef Id="DATA"><Component Id="StateFolder" Guid="7B57EEC6-A9A2-4E38-8345-AAE049AD61E9" Win64="yes">
+<CreateFolder><PermissionEx Sddl="D:P(A;;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FA;;;SY)"/></CreateFolder>
+<RemoveFile Id="Database" Name="session.db*" On="uninstall"/><RemoveFile Id="Logs" Name="events*.log" On="uninstall"/><RemoveFolder Id="DeleteData" On="uninstall"/>
+</Component></DirectoryRef>
+<DirectoryRef Id="DESKTOP"><Component Id="DesktopComponent" Guid="*" Win64="yes"><File Id="DesktopExe" Source="artifacts/payload/Desktop/FocusLock.Desktop.exe" KeyPath="yes"><Shortcut Id="StartMenu" Icon="FocusLock.ico" IconIndex="0" Directory="ProgramMenuFolder" Name="FocusLock" Advertise="yes" WorkingDirectory="DESKTOP"/></File></Component></DirectoryRef>
+<DirectoryRef Id="INSTALL"><Component Id="Settings" Guid="*" Win64="yes">
+<RemoveFile Id="RemoveOldShortcut" Directory="ProgramMenuFolder" Name="FocusLock Ultimate.lnk" On="install"/>
+<RegistryValue Root="HKLM" Key="Software\FocusLock Ultimate" Name="Owner" Type="string" Value="[UserSID]" KeyPath="yes"/>
+<RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="FocusLock Graceful Close" Type="string" Value="&quot;[DESKTOP]FocusLock.Desktop.exe&quot; --agent"/>
+<RegistryValue Root="HKLM" Key="Software\Google\Chrome\NativeMessagingHosts\org.focuslock.ultimate" Type="string" Value="[SERVICE]org.focuslock.ultimate.json"/>
+<RegistryValue Root="HKLM" Key="Software\Microsoft\Edge\NativeMessagingHosts\org.focuslock.ultimate" Type="string" Value="[SERVICE]org.focuslock.ultimate.json"/>
+</Component></DirectoryRef>
+<CustomAction Id="CleanupHosts" FileKey="ServiceExe" ExeCommand="--cleanup" Execute="deferred" Impersonate="no" Return="ignore"/>
+<InstallExecuteSequence><Custom Action="CleanupHosts" After="StopServices">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom></InstallExecuteSequence>
+<Feature Id="Main" Title="FocusLock" Level="1"><ComponentRef Id="ServiceComponent"/><ComponentRef Id="HostComponent"/><ComponentRef Id="StateFolder"/><ComponentRef Id="DesktopComponent"/><ComponentRef Id="Settings"/><ComponentGroupRef Id="Assets"/></Feature>
+</Product></Wix>
+
+
+
+
+
+
+
+
+
+
+
+

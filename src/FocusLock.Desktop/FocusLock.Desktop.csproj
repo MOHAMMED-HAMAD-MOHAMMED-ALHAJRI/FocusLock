@@ -1,0 +1,2 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>WinExe</OutputType><ApplicationIcon>Assets/FocusLock.ico</ApplicationIcon><UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms></PropertyGroup><ItemGroup><Resource Include="Assets/FocusLock.ico"/><Resource Include="Assets/Fonts/*.ttf"/><ProjectReference Include="../FocusLock.Core/FocusLock.Core.csproj"/><ProjectReference Include="../FocusLock.AppBlocking/FocusLock.AppBlocking.csproj"/></ItemGroup></Project>
+
