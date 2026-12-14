@@ -1,0 +1,97 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Colours are set in code (MainWindow.ApplyTheme) for the night and sand themes; these are the shapes. -->
+  <FontFamily x:Key="Kufi">pack://application:,,,/FocusLock.Desktop;component/Assets/Fonts/#Noto Kufi Arabic</FontFamily>
+  <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+  <FontFamily x:Key="Numerals">Segoe UI Variable Display, Segoe UI</FontFamily>
+  <FontFamily x:Key="Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+  <Style x:Key="PageHeading" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Kufi}"/><Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="FontSize" Value="26"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+  </Style>
+  <Style x:Key="SectionHeading" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Kufi}"/><Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="FontSize" Value="17"/><Setter Property="Margin" Value="0,22,0,8"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+  </Style>
+  <Style x:Key="Card" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource Panel}"/><Setter Property="BorderBrush" Value="{DynamicResource Hairline}"/>
+    <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="14"/><Setter Property="Padding" Value="24"/>
+    <Setter Property="Margin" Value="0,0,0,16"/>
+  </Style>
+
+  <!-- Secondary action: quiet outline. -->
+  <Style TargetType="Button">
+    <Setter Property="MinHeight" Value="40"/><Setter Property="Padding" Value="16,8"/><Setter Property="Margin" Value="0,4,8,4"/>
+    <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Outline}"/><Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+      <Grid>
+        <Border x:Name="Box" CornerRadius="10" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+        <Border x:Name="Wash" CornerRadius="10" Background="{DynamicResource Ink}" Opacity="0"/>
+        <Border x:Name="Ring" CornerRadius="12" Margin="-3" BorderBrush="{DynamicResource Gold}" BorderThickness="2" Visibility="Collapsed"/>
+        <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Wash" Property="Opacity" Value=".07"/></Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Wash" Property="Opacity" Value=".14"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Visibility" Value="Visible"/></Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- Primary action: filled Saudi green. One per screen. -->
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="{DynamicResource Accent}"/><Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/><Setter Property="Padding" Value="22,10"/><Setter Property="MinHeight" Value="46"/>
+  </Style>
+  <!-- Destructive or ending action. -->
+  <Style x:Key="Danger" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Foreground" Value="{DynamicResource SaduRed}"/><Setter Property="BorderBrush" Value="{DynamicResource SaduRed}"/>
+  </Style>
+
+  <!-- Sidebar entry on the green rail. -->
+  <Style x:Key="NavItem" TargetType="Button">
+    <Setter Property="MinHeight" Value="40"/><Setter Property="Margin" Value="0,1"/><Setter Property="Padding" Value="12,8"/>
+    <Setter Property="Foreground" Value="{DynamicResource OnRail}"/><Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+      <Grid>
+        <Border x:Name="Box" CornerRadius="9" Background="{TemplateBinding Background}"/>
+        <Border x:Name="Ring" CornerRadius="9" BorderBrush="{DynamicResource Gold}" BorderThickness="2" Visibility="Collapsed"/>
+        <ContentPresenter Margin="{TemplateBinding Padding}"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="{DynamicResource RailHover}"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Visibility" Value="Visible"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="NavCurrent" TargetType="Button" BasedOn="{StaticResource NavItem}">
+    <Setter Property="Background" Value="{DynamicResource RailSelected}"/><Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+
+  <!-- Duration choice: a row of pills (RadioButtons) for quick start. -->
+  <Style x:Key="Chip" TargetType="RadioButton">
+    <Setter Property="MinHeight" Value="40"/><Setter Property="MinWidth" Value="64"/><Setter Property="Margin" Value="0,0,8,8"/><Setter Property="Padding" Value="14,6"/>
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+      <Grid>
+        <Border x:Name="Box" CornerRadius="20" BorderThickness="1" BorderBrush="{DynamicResource Outline}" Background="Transparent"/>
+        <Border x:Name="Ring" CornerRadius="23" Margin="-3" BorderThickness="2" BorderBrush="{DynamicResource Gold}" Visibility="Collapsed"/>
+        <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Ink}"/></Trigger>
+        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Box" Property="Background" Value="{DynamicResource Selection}"/><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Accent}"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Visibility" Value="Visible"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+
+  <Style TargetType="Hyperlink"><Setter Property="Foreground" Value="{DynamicResource Link}"/><Setter Property="TextDecorations" Value="{x:Null}"/>
+    <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="TextDecorations" Value="Underline"/></Trigger></Style.Triggers></Style>
+  <Style TargetType="ToolTip"><Setter Property="Background" Value="{DynamicResource Panel}"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="BorderBrush" Value="{DynamicResource Outline}"/></Style>
+</ResourceDictionary>

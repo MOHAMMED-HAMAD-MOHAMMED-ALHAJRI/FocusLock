@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FocusLock.AppBlocking/FocusLock.AppBlocking.csproj" />
+    <Project Path="src/FocusLock.Core/FocusLock.Core.csproj" />
+    <Project Path="src/FocusLock.Desktop/FocusLock.Desktop.csproj" />
+    <Project Path="src/FocusLock.NetworkBlocking/FocusLock.NetworkBlocking.csproj" />
+    <Project Path="src/FocusLock.Security/FocusLock.Security.csproj" />
+    <Project Path="src/FocusLock.Service/FocusLock.Service.csproj" />
+    <Project Path="src/FocusLock.Storage/FocusLock.Storage.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Integration/Integration.csproj" />
+    <Project Path="tests/Unit/Unit.csproj" />
+  </Folder>
+  <Folder Name="/tests/WindowsE2E/">
+    <Project Path="tests/WindowsE2E/DesktopSmoke/DesktopSmoke.csproj" />
+    <Project Path="tests/WindowsE2E/PdfProbe/PdfProbe.csproj" />
+    <Project Path="tests/WindowsE2E/ProcessFixture/ProcessFixture.csproj" />
+  </Folder>
+</Solution>

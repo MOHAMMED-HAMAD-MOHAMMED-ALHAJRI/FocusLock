@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "FocusLock",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzgnvHKvj8xffPbxSKi6pOTuJxRdHYzVaiSWfOcsZCkSe4f6z9nH4RBM0SYxJR5G4HIWG6ksJuQFBDcGadCf1ZkS+hW81F59tcqtbbYzoZuvGpzkH2IdhgGAYNaS+ClJnG7xRUaYeQPmYK+OBdK2jeQv8LDodZH/JX445LOhWDs9e8lNrX6RdlAbUk9Nz1CW7O2z6ErtXbpNmSh9MdxfIAiDo95eLQDQLKps6KAlLm7oWrWt82HyHXyG3d9W39iXO1gD8yy/plv+ML6sshZSmsZmiGjAec72dlZnv19PbhDS16zThhu4PgcEB7lrfpU2llwVR/ssqxmc/TUwlJqVQwQIDAQAB",
+  "description": "Apply your local FocusLock study session.",
+  "permissions": [
+    "declarativeNetRequest",
+    "nativeMessaging",
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "incognito": "split"
+}
+

@@ -1,0 +1,10 @@
+{
+  "name": "org.focuslock.ultimate",
+  "description": "Local FocusLock policy bridge",
+  "path": "FocusLock.Service.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://ffjaejimmggneldfaeeahcibcmajoooo/",
+    "chrome-extension://cjjmglamchmablohpcedlmhomddnhllc/"
+  ]
+}
